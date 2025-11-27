@@ -1,0 +1,18 @@
+[template]
+name = "x402 Basic Axum API"
+description = "Minimal Axum HTTP server with x402 payment endpoint"
+version = "1.0.0"
+authors = ["x402 Community"]
+repository = "https://github.com/coinbase/x402-templates-basic-api"
+tags = ["axum", "api", "payment", "minimal"]
+min_rust_version = "1.70.0"
+min_x402_cli_version = "0.1.0"
+
+[parameters]
+project_name = { type = "string", default = "my-api", pattern = "^[a-z][a-z0-9-]*$", description = "Your project name (lowercase, alphanumeric and dashes)" }
+author = { type = "string", default = "Your Name", description = "Author name for Cargo.toml" }
+port = { type = "string", default = "3000", pattern = "^[0-9]{4,5}$", description = "HTTP server port" }
+
+[files]
+include = ["src/**/*", "Cargo.toml", ".env.example", ".gitignore", "README.md"]
+exclude = ["target/**/*", ".git/**/*", "*.log"]

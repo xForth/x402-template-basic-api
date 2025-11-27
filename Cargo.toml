@@ -1,0 +1,25 @@
+[package]
+name = "{{ project_name }}"
+version = "0.1.0"
+edition = "2021"
+authors = ["{{ author }}"]
+description = "Minimal x402 payment API using Axum"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["trace", "cors"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+dotenv = "0.15"
+x402 = "0.7"
+hyper = "1"
+uuid = { version = "1.0", features = ["v4"] }
+chrono = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
